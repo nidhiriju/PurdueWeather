@@ -3,6 +3,17 @@ import java.io.IOException;
 public class ProfileCreator {
 
     public static Profile createProfile() {
+        Profile profile = promptForProfile();
+
+        try {
+            ProfileStorage.saveProfile(profile);
+        } catch (IOException e) {
+            IO.println("Could not save profile, so it won't be here next time: " + e.getMessage());
+        }
+        return profile;
+    }
+
+    public static Profile promptForProfile() {
         String name = readName();
 
         int minTemp = IntConsoleInput.readInt("Coldest temperature you'll walk in (F): ");
@@ -15,17 +26,8 @@ public class ProfileCreator {
 
         int maxWind = IntConsoleInput.readNonNegInt("Strongest wind you'll walk in (mph): ");
         int maxRain = IntConsoleInput.readNonNegInt("Most rain you'll walk in (mm per hour): ");
-        
-        Profile profile = new Profile(name, minTemp, maxTemp, maxWind, maxRain);
 
-        try {
-            ProfileStorage.saveProfile(profile);
-        } catch (IOException e) {
-            IO.println("Could not save profile, so it won't be here next time: " + e.getMessage());
-        }
-        
-        return profile;
-
+        return new Profile(name, minTemp, maxTemp, maxWind, maxRain);
     }
 
     private static String readName() {
