@@ -21,7 +21,7 @@ As a Purdue student who has to commute across campus, deciding whether to walk o
 - **API:** [Open-Meteo API] (for fetching real-time weather metrics without requiring API keys)
 - **Built-in Java Libraries:**
   - `java.net.http.HttpClient` – For managing HTTP requests to the Open-Meteo API.
-  - `java.util.Scanner` – For processing user inputs.
+  - `java.util.IO` – For processing user inputs.
   - `java.io` – For reading and writing user data.
   - Java `String` utilities – For parsing raw API responses and formatted files.
 - **Data Storage:** Local plain text files (`.txt` or ‘.csv’) to store the user data.

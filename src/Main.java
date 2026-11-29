@@ -1,19 +1,15 @@
-import java.util.List;
+import java.io.IOException;
 
 public class Main {
     public static void main(String[] args) {
-        //testing to see if profilestorage works
+        //testing to see if profilecreator works
 
+        Profile profile = ProfileCreator.createProfile();
         try {
-            ProfileStorage.saveProfile(new Profile("Sarah", 54, 95, 10, 12));
-        } catch (java.io.IOException e) {
-            System.err.println("Could not save profile: " + e.getMessage());
-        }
-
-        List<Profile> profiles = ProfileStorage.loadProfiles();
-        System.out.println("Loaded " + profiles.size() + " profile(s)");
-        for (Profile p : profiles) {
-            System.out.println(p.getName() + " min " + p.minTemp());
+            ProfileStorage.saveProfile(profile);
+            IO.println("Saved profile for " + profile.getName());
+        } catch (IOException e) {
+            IO.println("Could not save profile: " + e.getMessage());
         }
     }
 }
