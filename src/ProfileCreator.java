@@ -1,20 +1,31 @@
+import java.io.IOException;
+
 public class ProfileCreator {
 
     public static Profile createProfile() {
         String name = readName();
 
-        int minTemp = readInt("Coldest temperature you'll walk in (F): ");
+        int minTemp = IntConsoleInput.readInt("Coldest temperature you'll walk in (F): ");
 
-        int maxTemp = readInt("Hottest temperature you'll walk in (F): ");
+        int maxTemp = IntConsoleInput.readInt("Hottest temperature you'll walk in (F): ");
         while (maxTemp < minTemp) {
             IO.println("Hottest temperature can't be lower than coldest (" + minTemp + ").");
-            maxTemp = readInt("Hottest temperature you'll walk in (F): ");
+            maxTemp = IntConsoleInput.readInt("Hottest temperature you'll walk in (F): ");
         }
 
-        int maxWind = readNonNegInt("Strongest wind you'll walk in (mph): ");
-        int maxRain = readNonNegInt("Most rain you'll walk in (mm per hour): ");
+        int maxWind = IntConsoleInput.readNonNegInt("Strongest wind you'll walk in (mph): ");
+        int maxRain = IntConsoleInput.readNonNegInt("Most rain you'll walk in (mm per hour): ");
+        
+        Profile profile = new Profile(name, minTemp, maxTemp, maxWind, maxRain);
 
-        return new Profile(name, minTemp, maxTemp, maxWind, maxRain);
+        try {
+            ProfileStorage.saveProfile(profile);
+        } catch (IOException e) {
+            IO.println("Could not save profile, so it won't be here next time: " + e.getMessage());
+        }
+        
+        return profile;
+
     }
 
     private static String readName() {
@@ -29,25 +40,5 @@ public class ProfileCreator {
                 return name;
             }
         }
-    }
-
-    private static int readInt(String prompt) {
-        while (true) {
-            String input = IO.readln(prompt).trim();
-            try {
-                return Integer.parseInt(input);
-            } catch (NumberFormatException e) {
-                IO.println("Please enter a whole number.");
-            }
-        }
-    }
-
-    private static int readNonNegInt(String prompt) {
-        int value = readInt(prompt);
-        while (value < 0) {
-            IO.println("Please enter 0 or more.");
-            value = readInt(prompt);
-        }
-        return value;
     }
 }
