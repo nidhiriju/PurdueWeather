@@ -12,19 +12,24 @@ public class ProfileStorage {
     private static final String PATH = "data/profiles.csv";
 
     public static void saveProfile(Profile profile) throws IOException {
-
-        if (profile.getName().contains(",")) {
-            throw new IllegalArgumentException("Profile name cannot contain a comma.");
-        }
-
-        new File(PATH).getParentFile().mkdirs();
+        requireValidName(profile);
+        makeDataFolder();
 
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(PATH, true))) {
-            pw.println(profile.getName() + ","
-                    + profile.minTemp() + ","
-                    + profile.maxTemp() + ","
-                    + profile.maxWind() + ","
-                    + profile.maxRain());
+            pw.println(toCsvLine(profile));
+        }
+    }
+
+    public static void saveAllProfiles(List<Profile> profiles) throws IOException {
+        for (Profile profile : profiles) {
+            requireValidName(profile);
+        }
+        makeDataFolder();
+
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(PATH))) {
+            for (Profile profile : profiles) {
+                pw.println(toCsvLine(profile));
+            }
         }
     }
 
@@ -44,7 +49,7 @@ public class ProfileStorage {
             }
         } catch (FileNotFoundException e) {
         } catch (IOException e) {
-            System.err.println("Could not read profiles file: " + e.getMessage());
+            IO.println("Could not read profiles file: " + e.getMessage());
         }
         return profiles;
     }
@@ -52,7 +57,7 @@ public class ProfileStorage {
     private static Profile parseProfile(String line) {
         String[] parts = line.split(",");
         if (parts.length != 5) {
-            System.err.println("Skipping profile line due to length: " + line);
+            IO.println("Skipping malformed profile line: " + line);
             return null;
         }
         try {
@@ -63,8 +68,26 @@ public class ProfileStorage {
                     Integer.parseInt(parts[3].trim()),
                     Integer.parseInt(parts[4].trim()));
         } catch (NumberFormatException e) {
-            System.err.println("Skipping profile line with a incorrect value: " + line);
+            IO.println("Skipping profile line with a non-numeric value: " + line);
             return null;
         }
+    }
+
+    private static void requireValidName(Profile profile) {
+        if (profile.getName().contains(",")) {
+            throw new IllegalArgumentException("Profile name cannot contain a comma.");
+        }
+    }
+
+    private static void makeDataFolder() {
+        new File(PATH).getParentFile().mkdirs();
+    }
+
+    private static String toCsvLine(Profile profile) {
+        return profile.getName() + ","
+                + profile.minTemp() + ","
+                + profile.maxTemp() + ","
+                + profile.maxWind() + ","
+                + profile.maxRain();
     }
 }
