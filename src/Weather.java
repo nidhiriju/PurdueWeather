@@ -1,24 +1,23 @@
-import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-
 public class Weather {
-    private static final HttpClient CLIENT = HttpClient.newHttpClient();
-    private static final String WEATHER_URL =
-            "https://api.open-meteo.com/v1/forecast"
-            + "?latitude=40.4259&longitude=-86.9081"
-            + "&current=temperature_2m,precipitation,wind_speed_10m"
-            + "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=mm";
+    private final double temperature;
+    private final double windSpeed;
+    private final double precipitation;
 
-    public static String fetchCurrentWeatherJson() throws IOException, InterruptedException {
-        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(WEATHER_URL)).build();
-        HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    public Weather(double temperature, double windSpeed, double precipitation) {
+        this.temperature = temperature;
+        this.windSpeed = windSpeed;
+        this.precipitation = precipitation;
+    }
 
-        if (response.statusCode() != 200) {
-            throw new IOException("Weather service returned status " + response.statusCode());
-        }
-        return response.body();
+    public double getTemperature() {
+        return temperature;
+    }
+
+    public double getWindSpeed() {
+        return windSpeed;
+    }
+
+    public double getPrecipitation() {
+        return precipitation;
     }
 }

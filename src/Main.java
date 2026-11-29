@@ -1,15 +1,15 @@
-import java.io.IOException;
-
-
 public class Main {
     public static void main(String[] args) {
-        //testing to see if profile selector works
         Profile selectedProfile = ProfileSelector.selectProfile();
         IO.println("Using profile: " + selectedProfile.getName());
 
+        //testing the new weather and weather action classes
         try {
-            IO.println(Weather.fetchCurrentWeatherJson());
-        } catch (IOException | InterruptedException e) {
+            Weather weather = WeatherAction.fetchCurrentWeather();
+            IO.println("Temp: " + weather.getTemperature() + " F");
+            IO.println("Wind: " + weather.getWindSpeed() + " mph");
+            IO.println("Rain: " + weather.getPrecipitation() + " mm");
+        } catch (java.io.IOException | InterruptedException e) {
             IO.println("Could not get weather: " + e.getMessage());
         }
     }
