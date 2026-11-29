@@ -9,9 +9,9 @@ As a Purdue student who has to commute across campus, deciding whether to walk o
 - **Weather Data Fetching:** Query real-time West Lafayette weather metrics (temperature, rain, and wind).
 - **Threshold Evaluation:** Compare current weather conditions against the selected user's comfort limits.
 - **Personalized Output:** Generate a clear commute recommendation ("Walk" or "Take the Bus") with a short reason.
+- **Profile Customization:** Edit and delete existing user profiles.
 
 ## Future Plans
-- **Profile Customization:** Edit and delete existing user profiles.
 - **Advanced Decision Logic:** Weighted scoring systems (weighing rain heavier than wind) instead of basic pass/fail rules.
 - **Route Considerations:** Factor in commute distance and estimated walking time for specific routes.
 - **Class Schedule Integration:** Have class schedule files to auto-recommend commute plans for each class.
