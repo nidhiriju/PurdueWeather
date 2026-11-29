@@ -11,10 +11,10 @@ public class IntConsoleInput {
         }
     }
 
-    public static int readNonNegInt(String prompt) {
+    public static int readIntAtLeast(String prompt, int min) {
         int value = readInt(prompt);
-        while (value < 0) {
-            IO.println("Please enter 0 or more.");
+        while (value < min) {
+            IO.println("Please enter " + min + " or more.");
             value = readInt(prompt);
         }
         return value;

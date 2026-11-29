@@ -15,17 +15,10 @@ public class ProfileCreator {
 
     public static Profile promptForProfile() {
         String name = readName();
-
         int minTemp = IntConsoleInput.readInt("Coldest temperature you'll walk in (F): ");
-
-        int maxTemp = IntConsoleInput.readInt("Hottest temperature you'll walk in (F): ");
-        while (maxTemp < minTemp) {
-            IO.println("Hottest temperature can't be lower than coldest (" + minTemp + ").");
-            maxTemp = IntConsoleInput.readInt("Hottest temperature you'll walk in (F): ");
-        }
-
-        int maxWind = IntConsoleInput.readNonNegInt("Strongest wind you'll walk in (mph): ");
-        int maxRain = IntConsoleInput.readNonNegInt("Most rain you'll walk in (mm per hour): ");
+        int maxTemp = IntConsoleInput.readIntAtLeast("Hottest temperature you'll walk in (F): ", minTemp);
+        int maxWind = IntConsoleInput.readIntAtLeast("Strongest wind you'll walk in (mph): ", 0);
+        int maxRain = IntConsoleInput.readIntAtLeast("Most rain you'll walk in (mm per hour): ", 0);
 
         return new Profile(name, minTemp, maxTemp, maxWind, maxRain);
     }

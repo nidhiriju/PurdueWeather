@@ -3,29 +3,29 @@ import java.util.List;
 
 public class CommuteAdvisor {
 
-    public static Rec recommend(Profile profile, Weather weather) {
+    public static Recommendation recommend(Profile profile, Weather weather) {
         List<String> failures = new ArrayList<>();
 
-        if (weather.getTemperature() < profile.minTemp()) {
+        if (weather.getTemperature() < profile.getMinTemp()) {
             failures.add("it's " + weather.getTemperature() + "F, colder than your "
-                    + profile.minTemp() + "F minimum");
+                    + profile.getMinTemp() + "F minimum");
         }
-        if (weather.getTemperature() > profile.maxTemp()) {
+        if (weather.getTemperature() > profile.getMaxTemp()) {
             failures.add("it's " + weather.getTemperature() + "F, hotter than your "
-                    + profile.maxTemp() + "F maximum");
+                    + profile.getMaxTemp() + "F maximum");
         }
-        if (weather.getWindSpeed() > profile.maxWind()) {
+        if (weather.getWindSpeed() > profile.getMaxWind()) {
             failures.add("wind is " + weather.getWindSpeed() + " mph, above your "
-                    + profile.maxWind() + " mph limit");
+                    + profile.getMaxWind() + " mph limit");
         }
-        if (weather.getPrecipitation() > profile.maxRain()) {
+        if (weather.getPrecipitation() > profile.getMaxRain()) {
             failures.add("rain is " + weather.getPrecipitation() + " mm, above your "
-                    + profile.maxRain() + " mm limit");
+                    + profile.getMaxRain() + " mm limit");
         }
 
         if (failures.isEmpty()) {
-            return new Rec(true, "Temperature, wind, and rain are all within your limits.");
+            return new Recommendation(true, "Temperature, wind, and rain are all within your limits.");
         }
-        return new Rec(false, String.join("; ", failures) + ".");
+        return new Recommendation(false, String.join("; ", failures) + ".");
     }
 }

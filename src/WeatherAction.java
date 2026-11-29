@@ -12,17 +12,18 @@ public class WeatherAction {
             + "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=mm";
 
     public static Weather fetchCurrentWeather() throws IOException, InterruptedException {
-        String json = fetchCurrentWeatherJson();
-        return parseWeather(json);
+        return parseWeather(fetchCurrentWeatherJson());
     }
 
     private static String fetchCurrentWeatherJson() throws IOException, InterruptedException {
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(WEATHER_URL))
-                .build();
+        HttpRequest request = HttpRequest.newBuilder().uri(URI.create(WEATHER_URL)).build();
 
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response;
+        try {
+            response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (IOException e) {
+            throw new IOException("Could not reach the weather service. Check your internet connection.", e);
+        }
 
         if (response.statusCode() != 200) {
             throw new IOException("Weather service returned status " + response.statusCode());
@@ -30,7 +31,7 @@ public class WeatherAction {
         return response.body();
     }
 
-    private static Weather parseWeather(String json) throws IOException {
+    static Weather parseWeather(String json) throws IOException {
         int currentStart = json.indexOf("\"current\":");
         if (currentStart == -1) {
             throw new IOException("Weather response had no current conditions");
@@ -45,20 +46,14 @@ public class WeatherAction {
 
     private static double extractNumber(String section, String key) throws IOException {
         String marker = "\"" + key + "\":";
-        int valueStart = section.indexOf(marker);
-        if (valueStart == -1) {
+        int markerStart = section.indexOf(marker);
+        if (markerStart == -1) {
             throw new IOException("Weather response was missing " + key);
         }
-        valueStart += marker.length();
 
-        int valueEnd = section.indexOf(',', valueStart);
-        int closingBrace = section.indexOf('}', valueStart);
-        if (valueEnd == -1 || (closingBrace != -1 && closingBrace < valueEnd)) {
-            valueEnd = closingBrace;
-        }
-
+        String valueText = section.substring(markerStart + marker.length()).split("[,}]", 2)[0];
         try {
-            return Double.parseDouble(section.substring(valueStart, valueEnd).trim());
+            return Double.parseDouble(valueText.trim());
         } catch (NumberFormatException e) {
             throw new IOException("Weather response had a non-numeric " + key);
         }

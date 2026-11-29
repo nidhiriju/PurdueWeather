@@ -1,6 +1,5 @@
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
@@ -12,46 +11,49 @@ public class ProfileStorage {
     private static final String PATH = "data/profiles.csv";
 
     public static void saveProfile(Profile profile) throws IOException {
-        requireValidName(profile);
-        makeDataFolder();
-
-        try (PrintWriter pw = new PrintWriter(new FileOutputStream(PATH, true))) {
-            pw.println(toCsvLine(profile));
-        }
+        writeProfiles(List.of(profile), true);
     }
 
     public static void saveAllProfiles(List<Profile> profiles) throws IOException {
-        for (Profile profile : profiles) {
-            requireValidName(profile);
-        }
-        makeDataFolder();
-
-        try (PrintWriter pw = new PrintWriter(new FileOutputStream(PATH))) {
-            for (Profile profile : profiles) {
-                pw.println(toCsvLine(profile));
-            }
-        }
+        writeProfiles(profiles, false);
     }
 
     public static List<Profile> loadProfiles() {
         List<Profile> profiles = new ArrayList<>();
+        if (!new File(PATH).exists()) {
+            return profiles;
+        }
 
         try (BufferedReader br = new BufferedReader(new FileReader(PATH))) {
-            String line = br.readLine();
-            while (line != null) {
+            String line;
+            while ((line = br.readLine()) != null) {
                 if (!line.isBlank()) {
                     Profile profile = parseProfile(line);
                     if (profile != null) {
                         profiles.add(profile);
                     }
                 }
-                line = br.readLine();
             }
-        } catch (FileNotFoundException e) {
         } catch (IOException e) {
             IO.println("Could not read profiles file: " + e.getMessage());
         }
         return profiles;
+    }
+
+    private static void writeProfiles(List<Profile> profiles, boolean append) throws IOException {
+        for (Profile profile : profiles) {
+            if (profile.getName().contains(",")) {
+                throw new IllegalArgumentException("Profile name cannot contain a comma.");
+            }
+        }
+        new File(PATH).getParentFile().mkdirs();
+
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(PATH, append))) {
+            for (Profile profile : profiles) {
+                pw.println(profile.getName() + "," + profile.getMinTemp() + "," + profile.getMaxTemp()
+                        + "," + profile.getMaxWind() + "," + profile.getMaxRain());
+            }
+        }
     }
 
     private static Profile parseProfile(String line) {
@@ -71,23 +73,5 @@ public class ProfileStorage {
             IO.println("Skipping profile line with a non-numeric value: " + line);
             return null;
         }
-    }
-
-    private static void requireValidName(Profile profile) {
-        if (profile.getName().contains(",")) {
-            throw new IllegalArgumentException("Profile name cannot contain a comma.");
-        }
-    }
-
-    private static void makeDataFolder() {
-        new File(PATH).getParentFile().mkdirs();
-    }
-
-    private static String toCsvLine(Profile profile) {
-        return profile.getName() + ","
-                + profile.minTemp() + ","
-                + profile.maxTemp() + ","
-                + profile.maxWind() + ","
-                + profile.maxRain();
     }
 }

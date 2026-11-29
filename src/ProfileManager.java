@@ -14,9 +14,10 @@ public class ProfileManager {
             return;
         }
         int index = choice - 1;
+        String name = profiles.get(index).getName();
 
-        IO.println("1. Edit " + profiles.get(index).getName());
-        IO.println("2. Delete " + profiles.get(index).getName());
+        IO.println("1. Edit " + name);
+        IO.println("2. Delete " + name);
         IO.println("3. Back");
         int action = IntConsoleInput.readIntInRange("Choose an action: ", 1, 3);
 
@@ -29,17 +30,17 @@ public class ProfileManager {
 
     private static void editProfile(List<Profile> profiles, int index) {
         Profile old = profiles.get(index);
-        IO.println("Current values for " + old.getName() + ": " + old.minTemp() + "F to "
-                + old.maxTemp() + "F, wind up to " + old.maxWind() + " mph, rain up to "
-                + old.maxRain() + " mm/hr. Enter the new values.");
+        IO.println("Current values for " + old.getName() + ": " + old.getMinTemp() + "F to "
+                + old.getMaxTemp() + "F, wind up to " + old.getMaxWind() + " mph, rain up to "
+                + old.getMaxRain() + " mm/hr. Enter the new values.");
 
         profiles.set(index, ProfileCreator.promptForProfile());
         saveChanges(profiles);
     }
 
     private static void deleteProfile(List<Profile> profiles, int index) {
-        String name = profiles.get(index).getName();
-        String answer = IO.readln("Delete " + name + "? This cannot be undone (y/n): ").trim();
+        String answer = IO.readln("Delete " + profiles.get(index).getName()
+                + "? This cannot be undone (y/n): ").trim();
         if (!answer.equalsIgnoreCase("y")) {
             IO.println("Cancelled. Nothing was deleted.");
             return;

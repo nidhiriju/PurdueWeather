@@ -6,7 +6,7 @@ public class Main {
 
         try {
             Weather weather = WeatherAction.fetchCurrentWeather();
-            Rec recommendation = CommuteAdvisor.recommend(profile, weather);
+            Recommendation recommendation = CommuteAdvisor.recommend(profile, weather);
 
             String decision = recommendation.shouldWalk() ? "Walk" : "Take the bus";
             IO.println(decision + ": " + recommendation.getReason());

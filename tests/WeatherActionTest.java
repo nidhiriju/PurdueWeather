@@ -12,7 +12,7 @@ public class WeatherActionTest {
 
     @Test
     public void parsesAllThreeValuesFromCurrentSection() throws IOException {
-        Weather weather = WeatherService.parseWeather(SAMPLE_JSON);
+        Weather weather = WeatherAction.parseWeather(SAMPLE_JSON);
         assertEquals(38.5, weather.getTemperature(), 0.0001);
         assertEquals(9.2, weather.getWindSpeed(), 0.0001);
         assertEquals(0.3, weather.getPrecipitation(), 0.0001);
@@ -21,11 +21,23 @@ public class WeatherActionTest {
     @Test
     public void missingKeyThrowsIOException() {
         String noWind = "{\"current\":{\"temperature_2m\":38.5,\"precipitation\":0.3}}";
-        assertThrows(IOException.class, () -> WeatherService.parseWeather(noWind));
+        assertThrows(IOException.class, () -> WeatherAction.parseWeather(noWind));
     }
 
     @Test
     public void missingCurrentSectionThrowsIOException() {
-        assertThrows(IOException.class, () -> WeatherService.parseWeather("{\"latitude\":40.43}"));
+        assertThrows(IOException.class, () -> WeatherAction.parseWeather("{\"latitude\":40.43}"));
+    }
+
+    @Test
+    public void nonNumericValueThrowsIOException() {
+        String badTemp = "{\"current\":{\"temperature_2m\":abc,\"precipitation\":0.3,\"wind_speed_10m\":9.2}}";
+        assertThrows(IOException.class, () -> WeatherAction.parseWeather(badTemp));
+    }
+
+    @Test
+    public void emptyValueThrowsIOException() {
+        String emptyTemp = "{\"current\":{\"temperature_2m\":,\"precipitation\":0.3,\"wind_speed_10m\":9.2}}";
+        assertThrows(IOException.class, () -> WeatherAction.parseWeather(emptyTemp));
     }
 }
