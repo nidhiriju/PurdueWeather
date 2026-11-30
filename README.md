@@ -23,8 +23,7 @@ Each class has one job:
 7. `IntConsoleInput.java` - Validated integer input (retries on bad input) 
 8. `Weather.java` - Current temperature, wind, and rain
 9. `WeatherAction.java` - Calls Open-Meteo and parses the response 
-10. `CommuteAdvisor.java` - Compares weather to a profile's limits 
-11. `Recommendation.java` - Provides the final result (walk or bus and the reason)
+10. `CommuteAdvisor.java` - Compares weather to a profile's limits and returns the recommendation text
 
 ### Changes from the original plan
 
@@ -88,26 +87,31 @@ The tests are in `tests/` and use JUnit 5. In VS Code with the Java extensions i
 
 ## Roadmap
 
-- Project plan (Eisenhower matrix) and flowchart in `docs/`
-- `Profile` class holding comfort limits
-- Save profiles to a CSV file
-- Load profiles, handling a missing file and malformed lines
-- Profile creation prompts with input validation
-- Startup menu to select a saved profile
-- Fetch current West Lafayette weather from Open-Meteo
-- Parse temperature, wind, and rain from the response
-- Compare weather to limits and recommend Walk or Take the bus with reasons
-- JUnit tests for the recommendation logic, weather parsing, and name validation
-- **Schedule feature:** edit and delete existing profiles
-- **Schedule feature:** clear error messages when the weather can't be fetched
+- [x] Project plan (Eisenhower matrix) and flowchart in `docs/`
+- [x] `Profile` class holding comfort limits
+- [x] Save profiles to a CSV file
+- [x] Load profiles, handling a missing file and malformed lines
+- [x] Profile creation prompts with input validation
+- [x] Startup menu to select a saved profile
+- [x] Fetch current West Lafayette weather from Open-Meteo
+- [x] Parse temperature, wind, and rain from the response
+- [x] Compare weather to limits and recommend Walk or Take the bus with reasons
+- [x] JUnit tests for the recommendation logic, weather parsing, and name validation
+- [x] **Schedule feature:** edit and delete existing profiles
+- [x] **Schedule feature:** clear error messages when the weather can't be fetched
 
 ## Future Features
 
-- Weighted scoring (for example, rain counts more than wind)
-- Commute distance and walking time
-- Colored terminal output (green for walking, red for the bus)
-- Class schedule file with a recommendation per class
+- [ ] Weighted scoring (for example, rain counts more than wind)
+- [ ] Commute distance and walking time
+- [ ] Colored terminal output (green for walking, red for the bus)
+- [ ] Class schedule file with a recommendation per class
 
 ## Demo
 
 Video walkthrough: []
+
+what to still do:
+- comments
+- update plan flowchart drawing
+- project video

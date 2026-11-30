@@ -1,5 +1,6 @@
 public class IntConsoleInput {
 
+    //reads text and parses it ourselves so a typo like re-prompts instead of crashing
     public static int readInt(String prompt) {
         while (true) {
             String input = IO.readln(prompt).trim();
@@ -11,6 +12,7 @@ public class IntConsoleInput {
         }
     }
 
+    //readIntAtLeast and readIntInRange are built on readInt so the logic exists in one place
     public static int readIntAtLeast(String prompt, int min) {
         int value = readInt(prompt);
         while (value < min) {

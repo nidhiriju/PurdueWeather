@@ -39,6 +39,7 @@ public class ProfileManager {
     }
 
     private static void deleteProfile(List<Profile> profiles, int index) {
+        //deleting cannot be undone, so anything other than "y" cancels it
         String answer = IO.readln("Delete " + profiles.get(index).getName()
                 + "? This cannot be undone (y/n): ").trim();
         if (!answer.equalsIgnoreCase("y")) {
@@ -50,6 +51,8 @@ public class ProfileManager {
         saveChanges(profiles);
     }
 
+    //this rewrites the whole file
+    //ProfileSelector reloads afterward, so if this fails the next menu shows what is really in the data file
     private static void saveChanges(List<Profile> profiles) {
         try {
             ProfileStorage.saveAllProfiles(profiles);

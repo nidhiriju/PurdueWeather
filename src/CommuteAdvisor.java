@@ -3,9 +3,11 @@ import java.util.List;
 
 public class CommuteAdvisor {
 
-    public static Recommendation recommend(Profile profile, Weather weather) {
+    public static String recommend(Profile profile, Weather weather) {
+        //collect every failed limit so the user hears about all of them and understands the recommendation
         List<String> failures = new ArrayList<>();
 
+        //limits are inclusive so a temperature exactly at a threshold still would count as walkable
         if (weather.getTemperature() < profile.getMinTemp()) {
             failures.add("it's " + weather.getTemperature() + "F, colder than your "
                     + profile.getMinTemp() + "F minimum");
@@ -23,9 +25,10 @@ public class CommuteAdvisor {
                     + profile.getMaxRain() + " mm limit");
         }
 
+        //returns text, in the future this can be changed to colors
         if (failures.isEmpty()) {
-            return new Recommendation(true, "Temperature, wind, and rain are all within your limits.");
+            return "Walk: Temperature, wind, and rain are all within your limits.";
         }
-        return new Recommendation(false, String.join("; ", failures) + ".");
+        return "Take the bus: " + String.join("; ", failures) + ".";
     }
 }
