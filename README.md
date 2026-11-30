@@ -109,9 +109,4 @@ The tests are in `tests/` and use JUnit 5. In VS Code with the Java extensions i
 
 ## Demo
 
-Video walkthrough: []
-
-what to still do:
-- comments
-- update plan flowchart drawing
-- project video
+Video walkthrough: drive.google.com/file/d/1VMk4km0o9NceniOQhJV27Uk6MZmmwZ9_/view?usp=sharing
